@@ -8,6 +8,8 @@ and [lightline](https://github.com/itchyny/lightline.vim).
 Based on [vim-darkplus](https://github.com/mys721tx/vim-darkplus), a fork of
 [vim-code-dark](https://github.com/tomasiser/vim-code-dark) by Tomáš Iser.
 
+See also [vim-darkmodern](https://github.com/mys721tx/vim-darkmodern).
+
 ![Ruby and NERDTree in MacVim](screenshots/ruby.png)
 ![CSS and HTML in MacVim](screenshots/html.png)
 
