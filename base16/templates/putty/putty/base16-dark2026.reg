@@ -1,0 +1,73 @@
+Windows Registry Editor Version 5.00
+
+; Base16 dark2026
+; schema by Yishen Miao (https://github.com/mys721tx)
+; Based on codedark by Tomas Iser (https://github.com/tomasiser)
+[HKEY_CURRENT_USER\Software\SimonTatham\PuTTY\Sessions\dark2026]
+
+; Default Foreground
+"Colour0"="187,190,191"
+
+; Default Bold Foreground  -- equals to non-bold
+"Colour1"="187,190,191"
+
+; Default Background
+"Colour2"="18,19,20"
+
+; Default Bold Background  -- equals to non-bold
+"Colour3"="18,19,20"
+
+; Cursor Text -- equals to default background
+"Colour4"="18,19,20"
+
+; Cursor Colour -- equals to default foreground
+"Colour5"="187,190,191"
+
+; ANSI Black
+"Colour6"="18,19,20"
+
+; ANSI Black Bold
+"Colour7"="110,118,129"
+
+; ANSI Red
+"Colour8"="255,123,114"
+
+; ANSI Red Bold
+"Colour9"="181,206,168"
+
+; ANSI Green
+"Colour10"="126,231,135"
+
+; ANSI Green Bold
+"Colour11"="25,26,27"
+
+; ANSI Yellow
+"Colour12"="229,186,125"
+
+; ANSI Yellow Bold
+"Colour13"="36,37,38"
+
+; ANSI Blue
+"Colour14"="121,192,255"
+
+; ANSI Blue Bold
+"Colour15"="139,148,158"
+
+; ANSI Magenta
+"Colour16"="210,168,255"
+
+; ANSI Magenta Bold
+"Colour17"="237,237,237"
+
+; ANSI Cyan
+"Colour18"="165,214,255"
+
+; ANSI Cyan Bold
+"Colour19"="255,166,87"
+
+; ANSI White
+"Colour20"="187,190,191"
+
+; ANSI White Bold
+"Colour21"="255,255,255"
+
