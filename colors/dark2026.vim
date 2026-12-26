@@ -106,7 +106,7 @@ let s:cdSelection = {'gui': '#245C73', 'cterm': s:cterm03, 'cterm256': '24'}
 let s:cdLineNumber = {'gui': '#858889', 'cterm': s:cterm04, 'cterm256': '102'}
 
 let s:cdDiffRedLight = {'gui': '#562F2D', 'cterm': s:cterm08, 'cterm256': '52'}
-let s:cdDiffGreenLight = {'gui': '#274129', 'cterm': s:cterm09, 'cterm256': '22'}
+let s:cdDiffGreenLight = {'gui': '#274129', 'cterm': s:cterm0B, 'cterm256': '22'}
 let s:cdDiffBlueLight = {'gui': '#3994BC', 'cterm': s:cterm0C, 'cterm256': '31'}
 let s:cdDiffBlue = {'gui': '#1E3A47', 'cterm': s:cterm0D, 'cterm256': '24'}
 
@@ -140,6 +140,11 @@ let s:cdBlue = {'gui': '#569CD6', 'cterm': s:cterm0D, 'cterm256': '74'}
 let s:cdPink = {'gui': '#C586C0', 'cterm': s:cterm0E, 'cterm256': '176'}
 let s:cdPurple = {'gui': '#D2A8FF', 'cterm': s:cterm0E, 'cterm256': '183'}
 
+" Use dark text in 16 colors, where highlighted backgrounds are bright
+fun! <sid>onBright(color)
+  return extend(copy(a:color), {'cterm': s:cterm00})
+endfun
+
 " UI (built-in)
 "    <sid>hi(GROUP, FOREGROUND, BACKGROUND, ATTRIBUTE, SPECIAL)
 call <sid>hi('Normal', s:cdFront, s:cdBack, 'none', {})
@@ -148,9 +153,9 @@ call <sid>hi('Cursor', s:cdCursorDark, s:cdCursorLight, 'none', {})
 call <sid>hi('CursorLine', {}, s:cdCursorDarkDark, 'none', {})
 hi! link CursorColumn CursorLine
 call <sid>hi('Directory', s:cdSkyBlue, s:cdNone, 'none', {})
-call <sid>hi('DiffAdd', s:cdFront, s:cdDiffGreenLight, 'none', {})
-call <sid>hi('DiffChange', s:cdFront, s:cdDiffBlue, 'none', {})
-call <sid>hi('DiffDelete', s:cdFront, s:cdDiffRedLight, 'none', {})
+call <sid>hi('DiffAdd', <sid>onBright(s:cdFront), s:cdDiffGreenLight, 'none', {})
+call <sid>hi('DiffChange', <sid>onBright(s:cdFront), s:cdDiffBlue, 'none', {})
+call <sid>hi('DiffDelete', <sid>onBright(s:cdFront), s:cdDiffRedLight, 'none', {})
 call <sid>hi('DiffText', s:cdBack, s:cdDiffBlueLight, 'none', {})
 call <sid>hi('EndOfBuffer', s:cdLineNumber, s:cdBack, 'none', {})
 call <sid>hi('ErrorMsg', s:cdSalmon, s:cdBack, 'none', {})
@@ -158,31 +163,31 @@ call <sid>hi('VertSplit', s:cdSplitDark, s:cdBack, 'none', {})
 call <sid>hi('Folded', s:cdLeftLight, s:cdLeftDark, 'underline', {})
 call <sid>hi('FoldColumn', s:cdLineNumber, s:cdBack, 'none', {})
 call <sid>hi('SignColumn', {}, s:cdBack, 'none', {})
-call <sid>hi('IncSearch', s:cdNone, s:cdSearchCurrent, 'none', {})
+call <sid>hi('IncSearch', <sid>onBright(s:cdNone), s:cdSearchCurrent, 'none', {})
 call <sid>hi('LineNr', s:cdLineNumber, s:cdBack, 'none', {})
 call <sid>hi('CursorLineNr', s:cdPopupFront, s:cdBack, 'none', {})
-call <sid>hi('MatchParen', s:cdNone, s:cdCursorDark, 'none', {})
+call <sid>hi('MatchParen', <sid>onBright(s:cdNone), s:cdCursorDark, 'none', {})
 call <sid>hi('ModeMsg', s:cdFront, s:cdLeftDark, 'none', {})
 hi! link MoreMsg ModeMsg
 call <sid>hi('NonText', s:cdLineNumber, s:cdNone, 'none', {})
 call <sid>hi('Pmenu', s:cdPopupFront, s:cdPopupBack, 'none', {})
-call <sid>hi('PmenuSel', s:cdPopupFront, s:cdPopupHighlightBlue, 'none', {})
+call <sid>hi('PmenuSel', <sid>onBright(s:cdPopupFront), s:cdPopupHighlightBlue, 'none', {})
 call <sid>hi('PmenuSbar', {}, s:cdPopupHighlightGray, 'none', {})
 call <sid>hi('PmenuThumb', {}, s:cdPopupFront, 'none', {})
 call <sid>hi('Question', s:cdSkyBlue, s:cdBack, 'none', {})
-call <sid>hi('Search', s:cdNone, s:cdSearch, 'none', {})
+call <sid>hi('Search', <sid>onBright(s:cdNone), s:cdSearch, 'none', {})
 call <sid>hi('SpecialKey', s:cdLineNumber, s:cdNone, 'none', {})
-call <sid>hi('StatusLine', s:cdFront, s:cdLeftMid, 'none', {})
+call <sid>hi('StatusLine', <sid>onBright(s:cdFront), s:cdLeftMid, 'none', {})
 call <sid>hi('StatusLineNC', s:cdFront, s:cdLeftDark, 'none', {})
 call <sid>hi('TabLine', s:cdFront, s:cdTabOther, 'none', {})
 call <sid>hi('TabLineFill', s:cdFront, s:cdTabOutside, 'none', {})
 call <sid>hi('TabLineSel', s:cdFront, s:cdTabCurrent, 'none', {})
 call <sid>hi('Title', s:cdNone, s:cdNone, 'bold', {})
-call <sid>hi('Visual', s:cdNone, s:cdSelection, 'none', {})
+call <sid>hi('Visual', <sid>onBright(s:cdNone), s:cdSelection, 'none', {})
 hi! link VisualNOS Visual
 call <sid>hi('WarningMsg', s:cdGold, s:cdBack, 'none', {})
-call <sid>hi('WildMenu', s:cdNone, s:cdSelection, 'none', {})
-call <sid>hi('netrwMarkFile', s:cdFront, s:cdSelection, 'none', {})
+call <sid>hi('WildMenu', <sid>onBright(s:cdNone), s:cdSelection, 'none', {})
+call <sid>hi('netrwMarkFile', <sid>onBright(s:cdFront), s:cdSelection, 'none', {})
 
 " Legacy groups for official git.vim and diff.vim syntax
 hi! link diffAdded DiffAdd
@@ -226,7 +231,7 @@ call <sid>hi('Underlined', s:cdNone, {}, 'underline', {})
 call <sid>hi("Conceal", s:cdFront, s:cdBack, 'none', {})
 call <sid>hi('Ignore', s:cdBack, {}, 'none', {})
 call <sid>hi('Error', s:cdSalmon, s:cdBack, 'undercurl', s:cdSalmon)
-call <sid>hi('Todo', s:cdNone, s:cdLeftMid, 'none', {})
+call <sid>hi('Todo', <sid>onBright(s:cdNone), s:cdLeftMid, 'none', {})
 call <sid>hi('SpellBad', s:cdSalmon, s:cdBack, 'undercurl', s:cdSalmon)
 call <sid>hi('SpellCap', s:cdSalmon, s:cdBack, 'undercurl', s:cdSalmon)
 call <sid>hi('SpellRare', s:cdSalmon, s:cdBack, 'undercurl', s:cdSalmon)
@@ -634,6 +639,6 @@ call <sid>hi('LspCxxHlSymConcept', s:cdBlueGreen, {}, 'italic', {})
 call <sid>hi('LspCxxHlSymNamespace', s:cdBlueGreen, {}, 'none', {})
 
 " Coc Explorer:
-call <sid>hi('CocHighlightText', {}, s:cdSelection, 'none', {})
+call <sid>hi('CocHighlightText', <sid>onBright(s:cdNone), s:cdSelection, 'none', {})
 call <sid>hi('CocExplorerIndentLine', s:cdCursorDark, {}, 'none', {})
 call <sid>hi('CocInlayHint', s:cdLineNumber, {}, 'none', {})
